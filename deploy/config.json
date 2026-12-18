@@ -1,0 +1,15 @@
+{
+    "limite": 100,
+    "extensions": [
+        ".php"
+    ],
+    "sources": [
+        "src",
+        "tests",
+        "scripts",
+        "bin"
+    ],
+    "dossier_features": "src",
+    "dossier_tests": "tests",
+    "commande_tests": "php scripts/tests.php"
+}
