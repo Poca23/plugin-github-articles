@@ -1,0 +1,7 @@
+{
+    "name": "plugin-github-articles/plugin",
+    "description": "Plugin WordPress : articles markdown depuis GitHub",
+    "scripts": {
+        "test": "php scripts/tests.php"
+    }
+}
