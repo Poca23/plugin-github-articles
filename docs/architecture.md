@@ -6,18 +6,19 @@ Deux couches. Le cœur ne connaît pas WordPress.
 
 Testé en ligne de commande, sans dépendance externe.
 
-| Module        | Rôle                                            |
-| ------------- | ----------------------------------------------- |
-| `frontmatter` | lit le bloc `---` et valide les champs          |
-| `markdown`    | convertit le sous-ensemble en HTML échappé      |
-| `github`      | liste et lit des fichiers via l'API HTTP native |
-| `webhook`     | vérifie la signature HMAC SHA-256               |
-| `chemins`     | déduit la langue du dossier, filtre `.md`       |
+| Module        | Rôle                                                 |
+| ------------- | ---------------------------------------------------- |
+| `frontmatter` | lit le bloc `---` et valide les champs               |
+| `markdown`    | convertit le sous-ensemble en HTML échappé           |
+| `github`      | liste et lit des fichiers via l'API HTTP native      |
+| `webhook`     | vérifie la signature HMAC SHA-256                    |
+| traductions   | déduit la langue (fr, en) depuis le dossier          |
+| reglages      | valide dépôt, branche, dossier racine, token, secret |
 
 Le client HTTP est injecté : les tests le remplacent
 par des réponses simulées (aucun réseau dans les tests).
 
-## Adaptateur WordPress (`src/wordpress/`)
+## Adaptateur WordPress (prévu, non réalisé)
 
 Fine couche, sans logique métier :
 
