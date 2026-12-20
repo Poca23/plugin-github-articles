@@ -16,6 +16,8 @@ Chaque décision tient en une ligne avec son pourquoi. Révisable si besoin, ave
 | Token et secret chiffrés, jamais en clair (prévu)            | un dépôt privé ne doit pas fuiter par la base                                                              |
 | Tests nommés `test_<dossier>_<fichier>.php`                  | un test par fichier, vérifiable par le hook et la CI                                                       |
 | Limite de 100 lignes pour le code, `.md` exemptés            | code lisible et modulaire, docs libres                                                                     |
+| Port injecté pour la publication                             | le cœur ne connaît pas WordPress                                                                           |
+| Article retrouvé par son chemin (méta ghmd_chemin)           | mise à jour sans doublon                                                                                   |
 
 ## Plugins similaires
 
