@@ -40,10 +40,11 @@ Les traducteurs n'ont pas de compte WordPress. Leurs droits se gèrent dans GitH
 
 ## Limites connues
 
-- Le webhook est reçu et vérifié, mais la création ou la mise à jour de l'article dans WordPress n'est pas encore réalisée.
-- Le formulaire de réglages WordPress et le chiffrement du token et du secret ne sont pas réalisés.
-- La route REST est testée avec de faux objets WordPress, pas encore sur un WordPress réel.
+- Le formulaire de réglages WordPress n'est pas réalisé : l'option `ghmd_reglages` se renseigne à la main.
+- Le chiffrement du token et du secret n'est pas réalisé.
+- La publication est testée avec de fausses fonctions WordPress, pas encore sur un WordPress réel.
 - Un fichier supprimé puis rajouté dans un même push n'est pas géré.
+- Un fichier supprimé dans GitHub est mis en corbeille, pas détruit.
 
 ## Documentation
 
