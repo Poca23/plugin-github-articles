@@ -45,6 +45,7 @@ function ghmd_enregistrer(array $a): void
         'post_status' => $a['statut'] === 'published' ? 'publish' : 'draft',
         'post_date' => $a['date'] . ' 00:00:00',
         'post_type' => 'post',
+        'post_author' => 1,
         'post_category' => array_map('ghmd_categorie', $a['categories']),
     ]);
     if ($id && !is_wp_error($id)) {
