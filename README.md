@@ -31,10 +31,11 @@ Réponses : `200` si la signature est valide, `401` si elle est absente ou fauss
 
 Dans l'administration WordPress, menu Réglages, puis « GitHub vers articles »
 Saisir dépôt, branche, dossier racine, token et secret. Token et secret restent vides à l'affichage : un champ vide conserve la valeur actuelle.
+Token et secret sont chiffrés (sodium_crypto_secretbox) avec une clé dérivée de AUTH_KEY, définie dans wp-config.php ; sans AUTH_KEY, l'enregistrement est refusé.
 
 ## Dépôt privé et sécurité
 
-- Le token GitHub n'est jamais écrit dans le code ni dans le dépôt.
+- Le token et le secret sont chiffrés dans la base, jamais en clair ; la clé vient de wp-config.php, pas de la base.
 - Le webhook est refusé (401) si la signature HMAC SHA-256 est absente ou fausse, avant tout traitement.
 - La route est publique par conception : GitHub ne peut pas s'authentifier à WordPress. La signature prouve l'origine de la requête.
 - Le HTML des articles est échappé par défaut.
@@ -45,10 +46,10 @@ Les traducteurs n'ont pas de compte WordPress. Leurs droits se gèrent dans GitH
 
 ## Limites connues
 
-- Le token et le secret sont stockés en clair dans la base (chiffrement prévu à l'étape suivante).
 - La publication est testée avec de fausses fonctions WordPress, pas encore sur un WordPress réel.
 - Un fichier supprimé puis rajouté dans un même push n'est pas géré.
 - Un fichier supprimé dans GitHub est mis en corbeille, pas détruit.
+- Si AUTH_KEY change, ressaisir le token et le secret (sinon 401). » Ajouter : « Une AUTH_KEY par défaut ou publique ne protège rien.
 
 ## Documentation
 

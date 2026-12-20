@@ -3,11 +3,11 @@
 require_once __DIR__ . '/traitement.php';
 require_once __DIR__ . '/publication.php';
 require_once __DIR__ . '/portwp.php';
+require_once __DIR__ . '/secrets.php';
 
 function ghmd_route_webhook(WP_REST_Request $req): WP_REST_Response
 {
-    $reglages = get_option('ghmd_reglages', []);
-    $reglages = is_array($reglages) ? $reglages : [];
+    $reglages = ghmd_reglages_clairs();
     $res = traitement_webhook(
         $req->get_body(),
         $req->get_header('X-Hub-Signature-256'),

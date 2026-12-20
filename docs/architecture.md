@@ -6,21 +6,22 @@ Deux couches. Le cœur ne connaît pas WordPress.
 
 Testé en ligne de commande, sans dépendance externe.
 
-| Module      | Rôle                                                                  |
-| ----------- | --------------------------------------------------------------------- |
-| frontmatter | lit le bloc `---` et valide les champs                                |
-| markdown    | convertit le sous-ensemble en HTML échappé                            |
-| github      | liste et lit des fichiers via l'API HTTP native                       |
-| webhook     | vérifie la signature HMAC SHA-256, extrait les fichiers               |
-| traitement  | signature d'abord (sinon 401), puis fichiers à publier ou supprimer   |
-| traductions | déduit la langue (fr, en) depuis le dossier                           |
-| reglages    | valide dépôt, branche, dossier racine, token, secret                  |
-| article     | transforme un fichier Markdown en article prêt à publier              |
-| publication | lit les fichiers sur GitHub, appelle le port (enregistrer, supprimer) |
+| Module      | Rôle                                                                     |
+| ----------- | ------------------------------------------------------------------------ |
+| frontmatter | lit le bloc `---` et valide les champs                                   |
+| markdown    | convertit le sous-ensemble en HTML échappé                               |
+| github      | liste et lit des fichiers via l'API HTTP native                          |
+| webhook     | vérifie la signature HMAC SHA-256, extrait les fichiers                  |
+| traitement  | signature d'abord (sinon 401), puis fichiers à publier ou supprimer      |
+| traductions | déduit la langue (fr, en) depuis le dossier                              |
+| reglages    | valide dépôt, branche, dossier racine, token, secret                     |
+| article     | transforme un fichier Markdown en article prêt à publier                 |
+| publication | lit les fichiers sur GitHub, appelle le port (enregistrer, supprimer)    |
+| chiffrement | chiffre et déchiffre (sodium_crypto_secretbox), clé dérivée d'une graine |
 
 Le client HTTP et le port sont injectés : les tests les remplacent par des simulations (aucun réseau, aucun WordPress).
 
-## Adaptateur WordPress (`src/wordpress.php`, `src/portwp.php`)
+## Adaptateur WordPress (`src/wordpress.php`, `src/portwp.php`, `src/pagereglages.php`, `src/secrets.php`)
 
 Fine couche, sans logique métier.
 
@@ -29,12 +30,7 @@ Réalisé :
 - route REST `POST /wp-json/ghmd/v1/webhook` : lit le corps brut et l'en-tête de signature, appelle `traitement`, puis `publication` si la signature est valide.
 - port : création ou mise à jour de l'article (`wp_insert_post`), retrouvé par son chemin (méta `ghmd_chemin`) ; suppression = mise en corbeille.
 - client HTTP (`wp_remote_get`) pour lire GitHub.
-- `src/wordpress.php`, `src/portwp.php`, `src/pagereglages.php` : page de réglages (administrateurs seulement, nonce) : dépôt, branche, dossier racine, token, secret ; validation par reglages.
-
-Prévu, non réalisé :
-
-- page de réglages : dépôt, dossier racine, token, secret
-- token et secret stockés chiffrés, jamais en clair
+- page de réglages (administrateurs seulement, nonce) : dépôt, branche, dossier racine, token, secret ; validation par reglages
 
 ## Flux
 

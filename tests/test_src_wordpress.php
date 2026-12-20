@@ -21,9 +21,11 @@ class WP_REST_Response
     }
 }
 $GLOBALS['route'] = [];
+define('AUTH_KEY', 'graine');
 function get_option(string $n, $d = [])
 {
-    return ['secret' => 's', 'racine' => 'articles/'];
+    require_once __DIR__ . '/../src/chiffrement.php';
+    return ['secret' => chiffrement_chiffrer('s', 'graine'), 'racine' => 'articles/'];
 }
 function register_rest_route(string $ns, string $r, array $a): void
 {

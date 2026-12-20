@@ -1,6 +1,7 @@
 <?php
 // Adaptateur WordPress : page de reglages (la validation est dans reglages.php).
 require_once __DIR__ . '/reglages.php';
+require_once __DIR__ . '/secrets.php';
 
 function ghmd_champ(string $nom, string $libelle, string $val, string $type = 'text'): string
 {
@@ -10,7 +11,7 @@ function ghmd_champ(string $nom, string $libelle, string $val, string $type = 't
         . '" value="' . esc_attr($val) . '" class="regular-text"></p>';
 }
 
-function ghmd_enregistrer(array $post): array
+function ghmd_sauver_reglages(array $post): array
 {
     $anciens = get_option('ghmd_reglages', []);
     $anciens = is_array($anciens) ? $anciens : [];
@@ -19,7 +20,12 @@ function ghmd_enregistrer(array $post): array
         if ($res['valeurs'][$k] === '' && !empty($anciens[$k])) {
             $res['valeurs'][$k] = $anciens[$k];
             unset($res['erreurs'][$k]);
+        } elseif ($res['valeurs'][$k] !== '' && ghmd_graine() !== '') {
+            $res['valeurs'][$k] = chiffrement_chiffrer($res['valeurs'][$k], ghmd_graine());
         }
+    }
+    if (ghmd_graine() === '') {
+        $res['erreurs']['cle'] = 'AUTH_KEY absente de wp-config.php : enregistrement refuse.';
     }
     if (!$res['erreurs']) {
         update_option('ghmd_reglages', $res['valeurs']);
@@ -35,7 +41,7 @@ function ghmd_page(): void
     $erreurs = [];
     $v = get_option('ghmd_reglages', []);
     if (!empty($_POST['ghmd_envoi']) && check_admin_referer('ghmd_reglages')) {
-        $res = ghmd_enregistrer(wp_unslash($_POST));
+        $res = ghmd_sauver_reglages(wp_unslash($_POST));
         $erreurs = $res['erreurs'];
         $v = $res['valeurs'];
         if (!$erreurs) {
