@@ -28,6 +28,14 @@ function ghmd_trouver(string $chemin): int
     return $ids ? (int) $ids[0] : 0;
 }
 
+function ghmd_categorie(string $nom): int
+{
+    if (!function_exists('wp_create_category')) {
+        require_once ABSPATH . 'wp-admin/includes/taxonomy.php';
+    }
+    return (int) wp_create_category($nom);
+}
+
 function ghmd_enregistrer(array $a): void
 {
     $id = wp_insert_post([
@@ -37,7 +45,7 @@ function ghmd_enregistrer(array $a): void
         'post_status' => $a['statut'] === 'published' ? 'publish' : 'draft',
         'post_date' => $a['date'] . ' 00:00:00',
         'post_type' => 'post',
-        'post_category' => array_map('wp_create_category', $a['categories']),
+        'post_category' => array_map('ghmd_categorie', $a['categories']),
     ]);
     if ($id && !is_wp_error($id)) {
         update_post_meta($id, 'ghmd_chemin', $a['chemin']);
