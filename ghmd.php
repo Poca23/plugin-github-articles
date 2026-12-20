@@ -10,3 +10,4 @@ if (!defined('ABSPATH')) {
     exit;
 }
 require_once __DIR__ . '/src/wordpress.php';
+require_once __DIR__ . '/src/pagereglages.php';

@@ -29,6 +29,7 @@ Réalisé :
 - route REST `POST /wp-json/ghmd/v1/webhook` : lit le corps brut et l'en-tête de signature, appelle `traitement`, puis `publication` si la signature est valide.
 - port : création ou mise à jour de l'article (`wp_insert_post`), retrouvé par son chemin (méta `ghmd_chemin`) ; suppression = mise en corbeille.
 - client HTTP (`wp_remote_get`) pour lire GitHub.
+- `src/wordpress.php`, `src/portwp.php`, `src/pagereglages.php` : page de réglages (administrateurs seulement, nonce) : dépôt, branche, dossier racine, token, secret ; validation par reglages.
 
 Prévu, non réalisé :
 
