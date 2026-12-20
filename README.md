@@ -27,6 +27,11 @@ Lit des articles Markdown d'un dépôt GitHub (public ou privé) et prépare leu
 Route REST : `POST /wp-json/ghmd/v1/webhook`. Dans GitHub (Settings, Webhooks), choisir le type `application/json` et saisir le même secret que dans les réglages du plugin.
 Réponses : `200` si la signature est valide, `401` si elle est absente ou fausse.
 
+## Réglages du plugin
+
+Dans l'administration WordPress, menu Réglages, puis « GitHub vers articles »
+Saisir dépôt, branche, dossier racine, token et secret. Token et secret restent vides à l'affichage : un champ vide conserve la valeur actuelle.
+
 ## Dépôt privé et sécurité
 
 - Le token GitHub n'est jamais écrit dans le code ni dans le dépôt.
@@ -40,8 +45,7 @@ Les traducteurs n'ont pas de compte WordPress. Leurs droits se gèrent dans GitH
 
 ## Limites connues
 
-- Le formulaire de réglages WordPress n'est pas réalisé : l'option `ghmd_reglages` se renseigne à la main.
-- Le chiffrement du token et du secret n'est pas réalisé.
+- Le token et le secret sont stockés en clair dans la base (chiffrement prévu à l'étape suivante).
 - La publication est testée avec de fausses fonctions WordPress, pas encore sur un WordPress réel.
 - Un fichier supprimé puis rajouté dans un même push n'est pas géré.
 - Un fichier supprimé dans GitHub est mis en corbeille, pas détruit.
